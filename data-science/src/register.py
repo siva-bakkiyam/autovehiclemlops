@@ -30,10 +30,27 @@ def main(args):
 
     # -----------  WRITE YOR CODE HERE -----------
     
-    # Step 1: Load the model from the specified path using `mlflow.sklearn.load_model` for further processing.  
-    # Step 2: Log the loaded model in MLflow with the specified model name for versioning and tracking.  
-    # Step 3: Register the logged model using its URI and model name, and retrieve its registered version.  
-    # Step 4: Write model registration details, including model name and version, into a JSON file in the specified output path.  
+    # Step 1: Load the model
+    model = mlflow.sklearn.load_model(args.model_path)
+
+    # Step 2: Log the model to MLflow
+    mlflow.sklearn.log_model(model, artifact_path="model", registered_model_name=args.model_name)
+
+    # Step 3: Get model URI and version
+    model_uri = f"runs:/{mlflow.active_run().info.run_id}/model"
+    client = mlflow.tracking.MlflowClient()
+    latest_version = client.get_latest_versions(args.model_name, stages=["None"])[0].version
+
+    # Step 4: Write model info to JSON
+    model_info = {
+        "model_name": args.model_name,
+        "model_uri": model_uri,
+        "model_version": latest_version
+    }
+
+    Path(args.model_info_output_path).mkdir(parents=True, exist_ok=True)
+    with open(os.path.join(args.model_info_output_path, "model_info.json"), "w") as f:
+        json.dump(model_info, f)
 
 
 if __name__ == "__main__":
