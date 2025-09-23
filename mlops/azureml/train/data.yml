@@ -2,5 +2,5 @@ $schema: https://azuremlschemas.azureedge.net/latest/data.schema.json
 
 type: uri_file
 name: used-cars-data # Provide the name for the dataset, related to used cars
-description: ____________  # Provide the description for the dataset, related to used cars
+description: This dataset contains detailed information about used cars, including features such as mileage, engine capacity, power, seating, and segment classification. It is used to build a machine learning model for predicting vehicle prices, supporting dynamic pricing strategies for both luxury and non-luxury segments.  # Provide the description for the dataset, related to used cars
 path: ../../../data/used_cars.csv
