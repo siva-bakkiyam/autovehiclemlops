@@ -40,7 +40,7 @@ def main(args):
     test_df = pd.read_csv(os.path.join(args.test_data, "test.csv"))
 
     # Step 3: Split features and target
-    target_column = "Price"
+    target_column = "price"
     X_train = train_df.drop(columns=[target_column])
     y_train = train_df[target_column]
     X_test = test_df.drop(columns=[target_column])
